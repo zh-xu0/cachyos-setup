@@ -52,3 +52,18 @@ Background color transparency: 10%
 ```bash
 systemctl --user edit --full arch-update.timer
 ```
+and paste
+
+```
+[Unit]
+Description=Run arch-update auto check
+
+[Timer]
+OnCalendar=Wed,Sat *-*-* 18:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.targe
+```
+
+This sets the Arch-update timer to rigger at 18:00 on every Saturday and Wednesday
