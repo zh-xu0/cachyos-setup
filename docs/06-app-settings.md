@@ -59,7 +59,7 @@ and paste
 Description=Run arch-update auto check
 
 [Timer]
-OnCalendar=Wed,Sat *-*-* 18:00:00
+OnCalendar=Tue,Thu,Sat *-*-* 18:00:00
 Persistent=true
 
 [Install]
