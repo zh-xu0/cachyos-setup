@@ -90,22 +90,16 @@ sudo archlinux-java set java-25-openjdk
 
 ## LaTeX (TeX Live + TeXstudio)
 
-What I need LaTeX for is the Mahidol University thesis template
-(`mahidol_thesis.cls`), compiled with **XeLaTeX** and **BibTeX** (`natbib`,
-`abbrvnat`). These TeX Live groups are enough for it (about 570 MB, not the
-3 GB of the full `texlive-meta`):
+The full TeX Live, every language pack, both bibliography backends, the
+TeXstudio editor, and spell checking. Maximum compatibility: any template or
+package should compile without hunting for missing pieces. About 4 GB on disk.
 
 ```bash
 sudo pacman -S --needed \
-  texlive-basic \
-  texlive-latex \
-  texlive-latexrecommended \
-  texlive-latexextra \
-  texlive-xetex \
-  texlive-fontsrecommended \
-  texlive-pictures \
-  texlive-plaingeneric \
-  texlive-binextra \
+  texlive-meta \
+  texlive-lang \
+  biber \
+  tex-gyre-fonts \
   texstudio \
   hunspell-en_us \
   poppler
@@ -113,31 +107,46 @@ sudo pacman -S --needed \
 
 | Package | What it's for |
 | --- | --- |
-| `texlive-basic` | TeX Live core and BibTeX |
-| `texlive-latex` | LaTeX base classes (`book`) and `abbrvnat.bst` |
-| `texlive-latexrecommended` | `fontspec`, `caption`, `xcolor`, `hyperref`, `polyglossia`, and other standard packages |
-| `texlive-latexextra` | Template packages: `tocloft`, `titlesec`, `sectsty`, `fancyhdr`, `lastpage`, `pbox`, `lipsum`, and more |
-| `texlive-xetex` | The `xelatex` engine and `ucharclasses` (automatic Thai/Latin font switching) |
-| `texlive-fontsrecommended` | Latin Modern and other standard TeX fonts (math and `\texttt`) |
-| `texlive-pictures` | TikZ/PGF, used for diagrams |
-| `texlive-plaingeneric` | Generic helper macros other packages load |
-| `texlive-binextra` | `latexmk` |
+| `texlive-meta` | All of TeX Live: pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, `latexmk`, and all 23 `texlive-*` package groups |
+| `texlive-lang` | Group with all 17 language packs (`texlive-langother` includes Thai). Not part of `texlive-meta`. pacman asks which to install; press Enter for all |
+| `biber` | Bibliography backend for `biblatex` (BibTeX for `natbib` is already in `texlive-meta`) |
+| `tex-gyre-fonts` | TeX Gyre fonts installed system-wide, so XeLaTeX/`fontspec` can find them by name |
 | `texstudio` | LaTeX editor with PDF preview |
 | `hunspell-en_us` | US English dictionary for TeXstudio's spell checker |
-| `poppler` | `pdftocairo`, used by the template's `table_exports/build.sh` to make SVG/PNG tables |
+| `poppler` | `pdftocairo`, used by the thesis's `table_exports/build.sh` to make SVG/PNG tables |
 
-The template also needs **Times New Roman**, which comes from `ttf-ms-fonts`
-in the [AUR packages](#aur-packages) below. The Thai font (TH Sarabun) ships
-with the template in its `Font/` folder, so nothing to install for Thai.
+Also needed: **`ttf-ms-fonts`** from the [AUR packages](#aur-packages) below,
+for Times New Roman.
+
+The only thing left out is `texlive-doc` (4.4 GB of package manuals, readable
+offline with `texdoc`). Every manual is online at <https://ctan.org> anyway.
+
+### What my thesis template needs
+
+The Mahidol University template (`mahidol_thesis.cls`) is compiled with
+**XeLaTeX** and **BibTeX** (`natbib` + `abbrvnat`). A test build read
+files from these packages, and all of them are covered by the command above:
+
+| Needed for the thesis | Comes from |
+| --- | --- |
+| `xelatex` engine, `ucharclasses` (Thai/Latin font switching) | `texlive-xetex` (in `texlive-meta`) |
+| `book` class, `abbrvnat.bst`, BibTeX | `texlive-latex`, `texlive-basic` (in `texlive-meta`) |
+| `fontspec`, `polyglossia`, `caption`, `xcolor`, `hyperref` | `texlive-latexrecommended` (in `texlive-meta`) |
+| `tocloft`, `titlesec`, `sectsty`, `fancyhdr`, `lastpage`, `pbox`, `lipsum` | `texlive-latexextra` (in `texlive-meta`) |
+| TikZ diagrams | `texlive-pictures` (in `texlive-meta`) |
+| Latin Modern / math fonts | `texlive-fontsrecommended` (in `texlive-meta`) |
+| `latexmk` | `texlive-binextra` (in `texlive-meta`) |
+| Times New Roman | `ttf-ms-fonts` (AUR) |
+| TH Sarabun (Thai) | Ships in the template's `Font/` folder; nothing to install |
+| `pdftocairo` for table exports | `poppler` |
 
 Notes:
 
-- Want everything instead? `sudo pacman -S --needed texlive-meta` installs
-  all of TeX Live (about 3 GB). Language packs (`texlive-lang*`) are never
-  included and aren't needed for the template.
 - Don't use `tlmgr` to install packages: TeX Live is managed by pacman here.
-  If a `.sty` is missing, find its group with `pacman -F <file>.sty` (run
-  `sudo pacman -Fy` once first).
+  If a `.sty` is ever missing, find its group with `pacman -F <file>.sty`
+  (run `sudo pacman -Fy` once first).
+- `minted` (code highlighting) works; `python-pygments` comes in as a
+  dependency. Compile with `-shell-escape`.
 
 ### TeXstudio settings
 
