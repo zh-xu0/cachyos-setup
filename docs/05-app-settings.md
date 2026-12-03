@@ -68,6 +68,56 @@ WantedBy=timers.targe
 
 This sets the Arch-update timer to rigger at 18:00 on every Saturday and Wednesday
 
+## GitHub CLI and SSH
+
+### gh login
+
+```bash
+gh auth login
+```
+
+Answer the prompts:
+
+1. **Where do you use GitHub?** → `GitHub.com`
+2. **Preferred protocol for Git operations?** → `SSH`
+3. **Upload your SSH public key?** → pick the key from the SSH step below
+   (or `Skip` and add it later with `gh ssh-key add`)
+4. **How would you like to authenticate?** → `Login with a web browser`,
+   copy the one-time code, paste it in the browser.
+
+Check with `gh auth status`.
+
+### SSH key
+
+Do this before `gh auth login` so the key can be uploaded in step 3.
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"   # Enter = default path
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "CachyOS"
+ssh -T git@github.com                               # type "yes" the first time
+```
+
+- `ssh-keygen` makes the key pair: `~/.ssh/id_ed25519` (private, never
+  share) and `~/.ssh/id_ed25519.pub` (public, goes to GitHub).
+- A passphrase is optional; with one, git asks for it on every push.
+- Without gh: copy the output of `cat ~/.ssh/id_ed25519.pub` into
+  **GitHub → Settings → SSH and GPG keys → New SSH key**.
+- Success message: `Hi <username>! You've successfully authenticated…`
+
+Clone with SSH URLs (`git@github.com:USER/REPO.git`). Switch an existing
+HTTPS clone:
+
+```bash
+git remote set-url origin git@github.com:USER/REPO.git
+```
+
+Git identity for commits (once):
+
+```bash
+git config --global user.name  "Your Name"
+git config --global user.email "your_email@example.com"
+```
+
 ## Claude Code
 
 Installed from the repos (`claude-code`, see packages). Needs `uv` for

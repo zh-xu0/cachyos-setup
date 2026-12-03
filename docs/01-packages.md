@@ -35,7 +35,8 @@ sudo pacman -S --needed \
   mda.lv2 \
   obs-studio-browser \
   claude-code \
-  claude-desktop
+  claude-desktop \
+  github-cli
 ```
 
 | Package | Category | What it's for |
@@ -60,6 +61,7 @@ sudo pacman -S --needed \
 | `obs-studio-browser` | Recording | OBS Studio, CachyOS build with the browser source |
 | `claude-desktop`                     | AI          | Claude desktop app                                                  |
 | `claude-code`                                                       | AI            | Claude code for CLI or VS Code connection                                                                            |
+| `github-cli`                                                                    | Utility              | The CLI  application for  github.                                                                                                                     |
 
 **Adding an app:** add one line to the command (`  <package> \`, keep the
 trailing `\` on every line except the last), then copy any table row, paste
@@ -68,15 +70,6 @@ four `|`. Columns don't need to line up.
 
 > **Source:** The audio and OBS package recommendations come from the CachyOS
 > Wiki, [General system tweaks — Audio and software enhancements](https://wiki.cachyos.org/configuration/general_system_tweaks/#audio-and-software-enhancements).
-
-Package name gotchas:
-
-- `mda.lv2` has a dot, not a dash.
-- `etcher-bin` and `appmenu-gtk-module` are in the CachyOS repositories. On
-  vanilla Arch they may be AUR packages.
-- `obs-studio-browser` is CachyOS-only. On vanilla Arch use `obs-studio`.
-- If `jdk25-openjdk` is not available on an older snapshot, drop it or use the
-  newest JDK the repositories offer.
 
 ### Pick the default Java
 
