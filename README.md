@@ -17,41 +17,14 @@ names. On vanilla Arch, a few packages may live in the AUR instead.
 No real UUIDs, API keys, tokens, hostnames, or account details belong in this
 repo. Keep anything machine-specific outside git.
 
-## Fresh-install checklist
+## How to use
 
-- [ ] Update the system and install my package set → [01-packages.md](docs/01-packages.md)
-- [ ] Mount the data SSD at `/data` and move XDG folders → [02-storage-and-xdg.md](docs/02-storage-and-xdg.md)
-- [ ] Shader cache, I/O scheduler, zram → [03-performance.md](docs/03-performance.md)
-- [ ] EasyEffects and presets → [04-audio.md](docs/04-audio.md)
-- [ ] Install Claude Code and set up the VS Code extension → [05-claude-code.md](docs/05-claude-code.md)
-- [ ] Apply the small per-app settings → [06-app-settings.md](docs/06-app-settings.md)
-- [ ] Reboot and log back in so the mount, zram, and shader-cache changes apply
+Work through the chapters in [`docs/`](docs/) in numerical order. Each file
+is self-contained: a short intro saying what it does, then the commands. Skip
+any section marked hardware-specific if it doesn't apply.
 
-## The setup in short
-
-| Preference | What I do |
-| --- | --- |
-| Data drive | Second SSD mounted at `/data` with a systemd `data.mount` unit |
-| Home folders | Real directories on `/data`, symlinked into `$HOME`; `user-dirs.dirs` points at `/data` |
-| Swap | zram with **lz4**, `zram-size = ram`, swap priority 100 |
-| I/O scheduler | **adios** for NVMe/SATA SSDs, **bfq** for spinning disks, applied by udev |
-| GPU shaders | 12 GB shader cache (NVIDIA via `__GL_SHADER_DISK_CACHE_SIZE`, Mesa via `MESA_SHADER_CACHE_MAX_SIZE`) |
-| Audio | EasyEffects + LV2 plugins + JackHack96 presets |
-| Hardware (ASUS-specific) | `asusctl` / `rog-control-center` for ASUS profiles, fans, and RGB; `power-profiles-daemon` disabled and masked. Skip on non-ASUS machines. |
-| Apps | OnlyOffice, Discord, LocalSend, Etcher, Prism, Chromium, VS Code, JDK 8/17/21/25 |
-| AI tooling | Claude Code CLI + VS Code extension, pointed at DeepSeek's Anthropic-compatible endpoint |
-| Editor | `micro` for every edit (installed in chapter 1); if an old snippet says `nano`, `vim`, or `vi`, use `micro` instead |
-
-## Repo map
-
-| File | Contents |
-| --- | --- |
-| [01-packages.md](docs/01-packages.md) | pacman/AUR package list, Java, OnlyOffice, optional ASUS tools, power profiles, `tldr` |
-| [02-storage-and-xdg.md](docs/02-storage-and-xdg.md) | `/data` mount unit, ownership, symlinks, XDG user dirs |
-| [03-performance.md](docs/03-performance.md) | shader cache, udev I/O scheduler rules, zram lz4 |
-| [04-audio.md](docs/04-audio.md) | EasyEffects packages, preset import, autoload |
-| [05-claude-code.md](docs/05-claude-code.md) | Claude Code install, Fish env, shared settings, VS Code extension |
-| [06-app-settings.md](docs/06-app-settings.md) | Small per-app tweaks (Firefox, Dolphin, …), one line each |
+Reboot and log back in when done so mounts, zram, and environment changes
+take effect.
 
 ## Ground rules
 
@@ -61,6 +34,8 @@ repo. Keep anything machine-specific outside git.
   and machine serial numbers stay out.
 - **`paru` is never run with `sudo`.** Official packages use `sudo pacman`;
   AUR packages are built as my user.
+- **Edit with `micro`.** If an old snippet says `nano`, `vim`, or `vi`, use
+  `micro` instead.
 - These are preferences, not universal best practices. If a future kernel or
   desktop changes behavior, verify the result instead of trusting the note.
 
@@ -68,10 +43,10 @@ repo. Keep anything machine-specific outside git.
 
 Parts of these notes are adapted from the CachyOS Wiki:
 
-- [Automount with fstab — systemd mount files](https://wiki.cachyos.org/configuration/automount_with_fstab/#safer-and-beginner-friendly-method-mounting-drives-with-systemd-mount-files) — chapter 2.
-- [Gaming — Increase maximum shader cache size](https://wiki.cachyos.org/configuration/gaming/#increase-maximum-shader-cache-size) — chapter 3.
-- [General system tweaks — ADIOS I/O scheduler](https://wiki.cachyos.org/configuration/general_system_tweaks/#adios-io-scheduler) — chapter 3.
-- [General system tweaks — Audio and software enhancements](https://wiki.cachyos.org/configuration/general_system_tweaks/#audio-and-software-enhancements) — chapters 1 and 4.
+- [Automount with fstab — systemd mount files](https://wiki.cachyos.org/configuration/automount_with_fstab/#safer-and-beginner-friendly-method-mounting-drives-with-systemd-mount-files) — storage chapter.
+- [Gaming — Increase maximum shader cache size](https://wiki.cachyos.org/configuration/gaming/#increase-maximum-shader-cache-size) — performance chapter.
+- [General system tweaks — ADIOS I/O scheduler](https://wiki.cachyos.org/configuration/general_system_tweaks/#adios-io-scheduler) — performance chapter.
+- [General system tweaks — Audio and software enhancements](https://wiki.cachyos.org/configuration/general_system_tweaks/#audio-and-software-enhancements) — packages and audio chapters.
 
 At the time of writing (2026-11-23), the CachyOS Wiki pages and the
 `CachyOS/wiki` repository show no explicit content license. These links are
