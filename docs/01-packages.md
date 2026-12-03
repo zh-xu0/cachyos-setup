@@ -88,6 +88,75 @@ archlinux-java status
 sudo archlinux-java set java-25-openjdk
 ```
 
+## LaTeX (TeX Live + TeXstudio)
+
+What I need LaTeX for is the Mahidol University thesis template
+(`mahidol_thesis.cls`), compiled with **XeLaTeX** and **BibTeX** (`natbib`,
+`abbrvnat`). These TeX Live groups are enough for it (about 570 MB, not the
+3 GB of the full `texlive-meta`):
+
+```bash
+sudo pacman -S --needed \
+  texlive-basic \
+  texlive-latex \
+  texlive-latexrecommended \
+  texlive-latexextra \
+  texlive-xetex \
+  texlive-fontsrecommended \
+  texlive-pictures \
+  texlive-plaingeneric \
+  texlive-binextra \
+  texstudio \
+  hunspell-en_us \
+  poppler
+```
+
+| Package | What it's for |
+| --- | --- |
+| `texlive-basic` | TeX Live core and BibTeX |
+| `texlive-latex` | LaTeX base classes (`book`) and `abbrvnat.bst` |
+| `texlive-latexrecommended` | `fontspec`, `caption`, `xcolor`, `hyperref`, `polyglossia`, and other standard packages |
+| `texlive-latexextra` | Template packages: `tocloft`, `titlesec`, `sectsty`, `fancyhdr`, `lastpage`, `pbox`, `lipsum`, and more |
+| `texlive-xetex` | The `xelatex` engine and `ucharclasses` (automatic Thai/Latin font switching) |
+| `texlive-fontsrecommended` | Latin Modern and other standard TeX fonts (math and `\texttt`) |
+| `texlive-pictures` | TikZ/PGF, used for diagrams |
+| `texlive-plaingeneric` | Generic helper macros other packages load |
+| `texlive-binextra` | `latexmk` |
+| `texstudio` | LaTeX editor with PDF preview |
+| `hunspell-en_us` | US English dictionary for TeXstudio's spell checker |
+| `poppler` | `pdftocairo`, used by the template's `table_exports/build.sh` to make SVG/PNG tables |
+
+The template also needs **Times New Roman**, which comes from `ttf-ms-fonts`
+in the [AUR packages](#aur-packages) below. The Thai font (TH Sarabun) ships
+with the template in its `Font/` folder, so nothing to install for Thai.
+
+Notes:
+
+- Want everything instead? `sudo pacman -S --needed texlive-meta` installs
+  all of TeX Live (about 3 GB). Language packs (`texlive-lang*`) are never
+  included and aren't needed for the template.
+- Don't use `tlmgr` to install packages: TeX Live is managed by pacman here.
+  If a `.sty` is missing, find its group with `pacman -F <file>.sty` (run
+  `sudo pacman -Fy` once first).
+
+### TeXstudio settings
+
+In **Options → Configure TeXstudio**:
+
+- **Build → Default Compiler:** XeLaTeX. (The template's
+  `%!TEX TS-program = xelatex` line also tells TeXstudio this.)
+- **Build → Default Bibliography Tool:** BibTeX (the template uses `natbib`,
+  not `biblatex`).
+- **Language Checking → Default Language:** `en_US` (needs `hunspell-en_us`).
+
+### Quick test
+
+From the template folder, a full build (XeLaTeX + BibTeX + reruns):
+
+```bash
+latexmk -xelatex main.tex
+```
+
 ## ASUS ROG / TUF tools (ASUS-only)
 
 ```bash
@@ -151,7 +220,7 @@ paru -S --needed polychromatic ttf-ms-fonts ttf-wps-fonts visual-studio-code-bin
 | Package | Why |
 | --- | --- |
 | `polychromatic` | Razer mouse/keyboard configuration GUI |
-| `ttf-ms-fonts` | Microsoft core fonts for Office documents |
+| `ttf-ms-fonts` | Microsoft core fonts (Times New Roman, Arial, …); **required** by the LaTeX thesis template |
 | `ttf-wps-fonts` | Font set used by WPS/OnlyOffice documents |
 | `visual-studio-code-bin` | Microsoft build of VS Code |
 
